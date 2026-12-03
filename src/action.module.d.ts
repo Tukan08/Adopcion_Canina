@@ -1,0 +1,185 @@
+import type {
+  ChangeEvent,
+  FormEvent,
+  MouseEvent,
+  RefObject,
+  SyntheticEvent,
+} from 'react'
+
+export type PageId =
+  | 'home'
+  | 'adopt'
+  | 'tips'
+  | 'shelters'
+  | 'join'
+  | 'seguimiento'
+export type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
+export type RequestStatus = 'idle' | 'submitting' | 'success' | 'error'
+export type LookupStatus = 'idle' | 'loading' | 'success' | 'empty' | 'error'
+export type JoinTab = 'rescuer' | 'shelter'
+export type TipFilter =
+  | 'todos'
+  | 'alimentacion'
+  | 'salud'
+  | 'educacion'
+  | 'bienestar'
+  | 'seguridad'
+
+export interface ShelterFilters {
+  state: string
+  city: string
+  municipio: string
+  cost: string
+  distance: string
+}
+
+export interface Shelter {
+  id: string
+  slug: string
+  name: string
+  address: string
+  municipio: string
+  state: string
+  city: string
+  lat: number | null
+  lng: number | null
+  hours: string
+  cost: 'sin_cuota' | 'cuota_simbolica'
+  phone: string | null
+  email: string | null
+  description: string | null
+  responsible: string | null
+  sourceUrl: string | null
+  approximate: boolean
+  distanceKm: number | null
+  distance: string
+}
+
+export interface Dog {
+  id: string
+  slug: string
+  name: string
+  age: string
+  size: string
+  sizeKey: 'pequeno' | 'mediano' | 'grande'
+  description: string
+  traits: string[]
+  imageUrl: string
+  status: 'disponible' | 'en_proceso' | 'adoptado'
+  shelterId: string | null
+  shelterName: string
+  shelterSlug: string | null
+  shelterMunicipio: string | null
+  shelterState: string | null
+}
+
+export interface AdoptionResult {
+  folio: string
+  perro_nombre: string
+  albergue_nombre: string
+  estado: string
+}
+
+export interface AdoptionLookupResult extends AdoptionResult {
+  created_at: string
+  updated_at: string
+}
+
+export interface Coordinates {
+  lat: number
+  lng: number
+}
+
+export interface AppActions {
+  page: PageId
+  introPlaying: boolean
+  dogQuery: string
+  dogs: Dog[]
+  dogsStatus: 'loading' | 'ready' | 'error'
+  dogsError: string
+  selectedDogId: string | null
+  adoptionStep: 1 | 2
+  adoptionResult: AdoptionResult | null
+  lookupStatus: LookupStatus
+  lookupResult: AdoptionLookupResult | null
+  lookupError: string
+  tipsQuery: string
+  tipFilter: TipFilter
+  expandedTip: string | null
+  shelterQuery: string
+  shelterFilters: ShelterFilters
+  selectedShelterId: string | null
+  formStatus: FormStatus
+  formError: string
+  shelters: Shelter[]
+  sheltersStatus: 'loading' | 'ready' | 'error'
+  sheltersError: string
+  userLocation: Coordinates | null
+  locationStatus: 'idle' | 'loading' | 'ready' | 'error'
+  joinTab: JoinTab
+  rescuerStatus: RequestStatus
+  rescuerError: string
+  shelterStatus: RequestStatus
+  shelterError: string
+  draftCoords: Coordinates | null
+  geocodeQuery: string
+  geocodeStatus: 'idle' | 'loading' | 'ready' | 'empty' | 'error'
+  geocodeLabel: string
+  mapRef: RefObject<HTMLDivElement | null>
+  pickerMapRef: RefObject<HTMLDivElement | null>
+  navigate: (page: PageId) => void
+  openJoin: (tab?: JoinTab) => void
+  openAdoptionForDog: (id: string) => void
+  selectAdoptionDog: (id: string) => void
+  continueAdoptionStep: (event: MouseEvent<HTMLButtonElement>) => void
+  backToAdopterStep: () => void
+  selectJoinTab: (tab: JoinTab) => void
+  toggleIntro: () => void
+  onDogQueryChange: (event: ChangeEvent<HTMLInputElement>) => void
+  onTipsQueryChange: (event: ChangeEvent<HTMLInputElement>) => void
+  onShelterQueryChange: (event: ChangeEvent<HTMLInputElement>) => void
+  selectTipFilter: (filter: TipFilter) => void
+  toggleTip: (id: string) => void
+  selectShelter: (id: string) => void
+  onShelterFilterChange: (event: ChangeEvent<HTMLSelectElement>) => void
+  preventSubmit: (event: FormEvent<HTMLFormElement>) => void
+  locateUser: () => void
+  onGeocodeQueryChange: (event: ChangeEvent<HTMLInputElement>) => void
+  handleGeocode: (event?: SyntheticEvent) => Promise<void>
+  handleRescuerSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>
+  handleShelterSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>
+  handleAdoptionSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>
+  handleLookupSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>
+  reloadShelters: () => Promise<void>
+  reloadDogs: () => Promise<void>
+}
+
+export function useAppActions(): AppActions
+
+export function filterBySearch<T>(
+  items: T[],
+  query: string,
+  fields: Array<keyof T>,
+): T[]
+
+export function filterTips<
+  T extends {
+    title: string
+    categoryLabel: string
+    description: string
+    extra: string
+    categories: string[]
+  },
+>(tips: T[], query: string, filter: string): T[]
+
+export function filterShelters<
+  T extends {
+    name: string
+    address: string
+    municipio: string
+    state: string
+    city: string
+    cost: string
+    distanceKm: number | null
+  },
+>(shelters: T[], query: string, filters: ShelterFilters): T[]

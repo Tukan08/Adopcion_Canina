@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Mapa ilustrado de la ciudad con calles, parques y un río">
+  <defs>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7E9DF" />
+      <stop offset="1" stop-color="#F1DFD2" />
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CEE5E7" />
+      <stop offset="1" stop-color="#B9D8DC" />
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#8B5E45" flood-opacity="0.10" />
+    </filter>
+    <pattern id="grass" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1.4" fill="#C4D5B3" />
+      <circle cx="12" cy="11" r="1.2" fill="#C4D5B3" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#land)" />
+
+  <rect x="500" y="24" width="276" height="208" rx="28" fill="#DCE8CF" />
+  <rect x="500" y="24" width="276" height="208" rx="28" fill="url(#grass)" opacity="0.9" />
+  <circle cx="556" cy="82" r="24" fill="#BCD3A7" />
+  <circle cx="628" cy="62" r="17" fill="#C7DAB4" />
+  <circle cx="690" cy="110" r="27" fill="#B8D0A3" />
+  <circle cx="738" cy="72" r="14" fill="#C7DAB4" />
+  <circle cx="570" cy="160" r="19" fill="#C2D7AE" />
+  <circle cx="704" cy="176" r="22" fill="#BCD3A7" />
+  <path d="M542 206c26-30 58-44 96-41 36 3 68-10 102-22" fill="none" stroke="#F7F1E7" stroke-width="12" stroke-linecap="round" opacity="0.85" />
+
+  <path d="M-20 470c108-30 178 24 264 28 94 5 154-34 246-24 102 11 196 58 330 26v120H-20Z" fill="url(#water)" />
+  <path d="M-20 470c108-30 178 24 264 28 94 5 154-34 246-24 102 11 196 58 330 26" fill="none" stroke="#EAF4F4" stroke-width="8" opacity="0.8" />
+  <path d="M58 512c24-8 44-8 66 0M250 540c30-10 56-10 84-2M516 512c28-10 52-10 76-2M676 548c20-8 40-8 62-2" fill="none" stroke="#A9CDD2" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+
+  <g filter="url(#softShadow)">
+    <rect x="42" y="38" width="106" height="68" rx="10" fill="#FBF0E9" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="172" y="38" width="142" height="68" rx="10" fill="#F9EBE2" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="342" y="38" width="112" height="68" rx="10" fill="#FBF0E9" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="42" y="132" width="106" height="150" rx="10" fill="#F9EBE2" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="172" y="132" width="142" height="150" rx="10" fill="#FBF0E9" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="342" y="132" width="112" height="150" rx="10" fill="#F9EBE2" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="42" y="320" width="106" height="104" rx="10" fill="#FBF0E9" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="172" y="320" width="142" height="104" rx="10" fill="#F9EBE2" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="342" y="320" width="112" height="104" rx="10" fill="#FBF0E9" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="486" y="264" width="92" height="160" rx="10" fill="#F9EBE2" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="612" y="264" width="148" height="160" rx="10" fill="#FBF0E9" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="42" y="454" width="106" height="86" rx="10" fill="#FBF0E9" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="172" y="454" width="142" height="86" rx="10" fill="#F9EBE2" stroke="#E8CDBE" stroke-width="2" />
+    <rect x="342" y="454" width="112" height="86" rx="10" fill="#FBF0E9" stroke="#E8CDBE" stroke-width="2" />
+  </g>
+
+  <g fill="#FFFFFF" stroke="#EFD9CC" stroke-width="3">
+    <path d="M-20 228H820" stroke-width="28" />
+    <path d="M-20 288H820" stroke-width="16" />
+    <path d="M-20 428H820" stroke-width="18" />
+    <path d="M150 -20V620" stroke-width="24" />
+    <path d="M324 -20V620" stroke-width="16" />
+    <path d="M474 -20V620" stroke-width="18" />
+    <path d="M596 -20V620" stroke-width="22" />
+    <path d="M772 -20V620" stroke-width="14" />
+    <path d="M-20 578L820 404" stroke-width="32" />
+  </g>
+
+  <g fill="#FFFFFF" stroke="#F0DCD0" stroke-width="2" opacity="0.95">
+    <path d="M-20 94H820" stroke-width="10" />
+    <path d="M40 -20V620" stroke-width="10" />
+    <path d="M252 -20V620" stroke-width="9" />
+    <path d="M696 -20V620" stroke-width="9" />
+    <path d="M-20 368H820" stroke-width="10" />
+  </g>
+
+  <g fill="#A98A78" font-family="'Capriola', sans-serif" font-size="13" letter-spacing="2">
+    <text x="612" y="256" transform="rotate(-2 612 256)">PARQUE</text>
+    <text x="88" y="214">CENTRO</text>
+    <text x="612" y="44">NORTE</text>
+    <text x="78" y="446">RÍO CLARO</text>
+  </g>
+
+  <g fill="#FFFFFF" opacity="0.7">
+    <circle cx="382" cy="288" r="4" />
+    <circle cx="432" cy="228" r="4" />
+    <circle cx="216" cy="428" r="4" />
+    <circle cx="540" cy="288" r="4" />
+    <circle cx="740" cy="428" r="4" />
+  </g>
+
+  <g fill="#E3C6B5">
+    <rect x="192" y="52" width="22" height="12" rx="3" />
+    <rect x="224" y="52" width="32" height="12" rx="3" />
+    <rect x="192" y="74" width="40" height="10" rx="3" />
+    <rect x="512" y="292" width="18" height="26" rx="3" />
+    <rect x="542" y="292" width="18" height="26" rx="3" />
+    <rect x="636" y="292" width="28" height="18" rx="3" />
+    <rect x="674" y="292" width="28" height="18" rx="3" />
+    <rect x="636" y="320" width="16" height="42" rx="3" />
+    <rect x="662" y="320" width="16" height="42" rx="3" />
+    <rect x="688" y="320" width="16" height="42" rx="3" />
+    <rect x="714" y="320" width="20" height="42" rx="3" />
+  </g>
+</svg>
