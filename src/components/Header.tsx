@@ -46,13 +46,27 @@ function Header({ currentPage, onNavigate }: HeaderProps) {
           ))}
         </nav>
 
-        <button
-          type="button"
-          className={`${styles.btnPrimary} ${styles.headerCta}`}
-          onClick={() => onNavigate('join')}
-        >
-          Únete
-        </button>
+        <div className={styles.headerActions}>
+          <button
+            type="button"
+            className={`${styles.btnSecondary} ${styles.headerAdmin} ${
+              currentPage === 'admin' ? styles.headerAdminActive : ''
+            }`.trim()}
+            onClick={() => onNavigate('admin')}
+            aria-label="Acceso para administradores"
+          >
+            <Icon name="admin_panel_settings" />
+            Admin
+          </button>
+
+          <button
+            type="button"
+            className={`${styles.btnPrimary} ${styles.headerCta}`}
+            onClick={() => onNavigate('join')}
+          >
+            Únete
+          </button>
+        </div>
       </div>
     </header>
   )

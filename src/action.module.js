@@ -2,7 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import { supabase } from './lib/supabase'
 
-const pageIds = ['home', 'adopt', 'tips', 'shelters', 'join', 'seguimiento']
+const pageIds = [
+  'home',
+  'adopt',
+  'tips',
+  'shelters',
+  'join',
+  'seguimiento',
+  'admin',
+]
 
 const pageTitles = {
   home: 'Historia de rescate y adopción',
@@ -11,6 +19,16 @@ const pageTitles = {
   shelters: 'Albergues cercanos',
   join: 'Únete a la red',
   seguimiento: 'Consultar solicitud',
+  admin: 'Panel de administración',
+}
+
+const adoptionStatusLabels = {
+  pendiente: 'Pendiente',
+  revisando: 'En revisión',
+  aprobada: 'Aprobada',
+  rechazada: 'Rechazada',
+  cancelada: 'Cancelada',
+  completada: 'Completada',
 }
 
 const sizeLabels = {
@@ -83,6 +101,74 @@ function mapDogRow(row) {
   }
 }
 
+function firstRelated(value) {
+  return Array.isArray(value) ? value[0] : value
+}
+
+function mapAdminSolicitudRow(row) {
+  const perro = firstRelated(row.perros)
+  const albergue = firstRelated(perro?.albergues)
+
+  return {
+    id: row.id,
+    folio: row.folio,
+    nombre: row.nombre,
+    apellido: row.apellido,
+    correo: row.correo,
+    telefono: row.telefono,
+    ocupacion: row.ocupacion,
+    estado_civil: row.estado_civil,
+    salario_estimado: row.salario_estimado,
+    espacio: row.espacio,
+    hijos: row.hijos,
+    notas: row.notas,
+    estado: row.estado,
+    perro_id: row.perro_id,
+    created_at: row.created_at,
+    updated_at: row.updated_at,
+    perro_nombre: perro?.nombre ?? null,
+    perro_estado: perro?.estado ?? null,
+    albergue_nombre: albergue?.nombre ?? null,
+  }
+}
+
+function mapAdminDogRow(row) {
+  const shelter = firstRelated(row.albergues)
+
+  return {
+    id: row.id,
+    slug: row.slug,
+    nombre: row.nombre,
+    edad: row.edad,
+    tamano: row.tamano,
+    descripcion: row.descripcion,
+    rasgos: row.rasgos ?? [],
+    imagen_url: row.imagen_url ?? null,
+    estado: row.estado,
+    albergue_id: row.albergue_id,
+    albergue_nombre: shelter?.nombre ?? null,
+  }
+}
+
+function mapAdminRescatistaRow(row) {
+  const shelter = firstRelated(row.albergues)
+
+  return {
+    id: row.id,
+    nombre: row.nombre,
+    apellido: row.apellido,
+    correo: row.correo,
+    telefono: row.telefono,
+    albergue_id: row.albergue_id,
+    mensaje: row.mensaje,
+    estado: row.estado,
+    created_at: row.created_at,
+    updated_at: row.updated_at,
+    albergue_nombre: shelter?.nombre ?? null,
+    albergue_municipio: shelter?.municipio ?? null,
+  }
+}
+
 function haversineKm(lat1, lng1, lat2, lng2) {
   const toRadians = (value) => (value * Math.PI) / 180
   const earthRadius = 6371
@@ -152,6 +238,25 @@ export function useAppActions() {
   const [geocodeQuery, setGeocodeQuery] = useState('')
   const [geocodeStatus, setGeocodeStatus] = useState('idle')
   const [geocodeLabel, setGeocodeLabel] = useState('')
+  const [adminStatus, setAdminStatus] = useState('checking')
+  const [adminProfile, setAdminProfile] = useState(null)
+  const [adminError, setAdminError] = useState('')
+  const [adminView, setAdminView] = useState('solicitudes')
+  const [adminSolicitudes, setAdminSolicitudes] = useState([])
+  const [adminDogs, setAdminDogs] = useState([])
+  const [adminRescatistas, setAdminRescatistas] = useState([])
+  const [adminAlbergues, setAdminAlbergues] = useState([])
+  const [adminDataStatus, setAdminDataStatus] = useState('idle')
+  const [adminDataError, setAdminDataError] = useState('')
+  const [adminActionId, setAdminActionId] = useState(null)
+  const [adminNotice, setAdminNotice] = useState('')
+  const [adminLoginStatus, setAdminLoginStatus] = useState('idle')
+  const [adminLoginError, setAdminLoginError] = useState('')
+  const [adminFormStatus, setAdminFormStatus] = useState('idle')
+  const [adminFormError, setAdminFormError] = useState('')
+  const [adminPasswordStatus, setAdminPasswordStatus] = useState('idle')
+  const [adminPasswordError, setAdminPasswordError] = useState('')
+  const [adminSolicitudFilter, setAdminSolicitudFilter] = useState('todas')
 
   const mapRef = useRef(null)
   const pickerMapRef = useRef(null)
@@ -244,6 +349,165 @@ export function useAppActions() {
   useEffect(() => {
     loadDogs()
   }, [loadDogs])
+
+  const resetAdminData = useCallback(() => {
+    setAdminSolicitudes([])
+    setAdminDogs([])
+    setAdminRescatistas([])
+    setAdminAlbergues([])
+    setAdminDataStatus('idle')
+    setAdminDataError('')
+    setAdminActionId(null)
+    setAdminNotice('')
+  }, [])
+
+  const loadAdminProfile = useCallback(
+    async (session) => {
+      setAdminError('')
+
+      if (!session?.user?.email) {
+        setAdminProfile(null)
+        setAdminStatus('anonymous')
+        resetAdminData()
+        return
+      }
+
+      setAdminStatus('checking')
+
+      const { data, error } = await supabase
+        .from('administradores')
+        .select('id, nombre, correo, rol, activo')
+        .ilike('correo', session.user.email)
+        .eq('activo', true)
+        .maybeSingle()
+
+      if (error) {
+        console.error('No se pudo validar al administrador:', error.message)
+        setAdminProfile(null)
+        setAdminError(
+          'No pudimos validar tu cuenta de administrador. Inténtalo de nuevo.',
+        )
+        setAdminStatus('error')
+        resetAdminData()
+        return
+      }
+
+      if (!data) {
+        setAdminProfile(null)
+        setAdminStatus('unauthorized')
+        resetAdminData()
+        return
+      }
+
+      setAdminProfile(data)
+      setAdminStatus('ready')
+    },
+    [resetAdminData],
+  )
+
+  useEffect(() => {
+    let active = true
+
+    const syncSession = (session) => {
+      if (!active) return
+      void loadAdminProfile(session)
+    }
+
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return
+      if (error) {
+        console.error('No se pudo recuperar la sesión:', error.message)
+        setAdminStatus('error')
+        setAdminError(
+          'No pudimos recuperar tu sesión. Recarga la página e inténtalo de nuevo.',
+        )
+        return
+      }
+      syncSession(data.session)
+    })
+
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        syncSession(session)
+      },
+    )
+
+    return () => {
+      active = false
+      listener.subscription.unsubscribe()
+    }
+  }, [loadAdminProfile])
+
+  const loadAdminData = useCallback(async () => {
+    if (adminStatus !== 'ready') return
+
+    setAdminDataStatus('loading')
+    setAdminDataError('')
+
+    try {
+      const [solicitudesResult, dogsResult, rescatistasResult, alberguesResult] =
+        await Promise.all([
+          supabase
+            .from('solicitudes_adopcion')
+            .select(
+              'id, folio, nombre, apellido, correo, telefono, ocupacion, estado_civil, salario_estimado, espacio, hijos, notas, estado, perro_id, created_at, updated_at, perros(nombre, estado, albergues(nombre))',
+            )
+            .order('created_at', { ascending: false }),
+          supabase
+            .from('perros')
+            .select(
+              'id, slug, nombre, edad, tamano, descripcion, rasgos, imagen_url, estado, albergue_id, albergues(nombre)',
+            )
+            .order('nombre'),
+          supabase
+            .from('rescatistas')
+            .select('*, albergues(nombre, municipio)')
+            .order('created_at', { ascending: false }),
+          supabase
+            .from('albergues')
+            .select(
+              'id, slug, nombre, municipio, estado, ciudad, telefono, correo, estado_registro, created_at, updated_at',
+            )
+            .order('nombre'),
+        ])
+
+      const error =
+        solicitudesResult.error ??
+        dogsResult.error ??
+        rescatistasResult.error ??
+        alberguesResult.error
+
+      if (error) {
+        console.error('No se pudo cargar el panel:', error.message)
+        setAdminDataError(
+          'No pudimos cargar la información del panel. Inténtalo de nuevo.',
+        )
+        setAdminDataStatus('error')
+        return
+      }
+
+      setAdminSolicitudes(
+        (solicitudesResult.data ?? []).map(mapAdminSolicitudRow),
+      )
+      setAdminDogs((dogsResult.data ?? []).map(mapAdminDogRow))
+      setAdminRescatistas(
+        (rescatistasResult.data ?? []).map(mapAdminRescatistaRow),
+      )
+      setAdminAlbergues(alberguesResult.data ?? [])
+      setAdminDataStatus('ready')
+    } catch (error) {
+      console.error('No se pudo cargar el panel:', error)
+      setAdminDataError(
+        'No pudimos cargar la información del panel. Inténtalo de nuevo.',
+      )
+      setAdminDataStatus('error')
+    }
+  }, [adminStatus])
+
+  useEffect(() => {
+    if (page !== 'admin' || adminStatus !== 'ready') return
+    void loadAdminData()
+  }, [page, adminStatus, loadAdminData])
 
   useEffect(() => {
     if (dogsStatus !== 'ready' || !selectedDogId) return
@@ -509,6 +773,13 @@ export function useAppActions() {
       setLookupStatus('idle')
       setLookupResult(null)
       setLookupError('')
+    }
+
+    if (nextPage === 'admin') {
+      setAdminLoginStatus('idle')
+      setAdminLoginError('')
+      setAdminNotice('')
+      setAdminDataError('')
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -857,6 +1128,378 @@ export function useAppActions() {
     }, 80)
   }
 
+  function selectAdminView(view) {
+    setAdminView(view)
+    setAdminDataError('')
+    setAdminNotice('')
+    setAdminFormStatus('idle')
+    setAdminFormError('')
+    setAdminPasswordStatus('idle')
+    setAdminPasswordError('')
+  }
+
+  function onAdminSolicitudFilterChange(event) {
+    setAdminSolicitudFilter(event.target.value)
+  }
+
+  async function handleAdminLogin(event) {
+    event.preventDefault()
+    if (adminLoginStatus === 'submitting') return
+
+    const form = event.currentTarget
+    const values = new FormData(form)
+    const email = String(values.get('correo') ?? '').trim()
+    const password = String(values.get('password') ?? '')
+
+    setAdminLoginStatus('submitting')
+    setAdminLoginError('')
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    })
+
+    if (error) {
+      console.error('No se pudo iniciar sesión:', error.message)
+      setAdminLoginStatus('error')
+      setAdminLoginError(
+        'No pudimos iniciar sesión. Revisa el correo y la contraseña.',
+      )
+      return
+    }
+
+    form.reset()
+    setAdminLoginStatus('idle')
+  }
+
+  async function handleAdminLogout() {
+    const { error } = await supabase.auth.signOut()
+
+    if (error) {
+      console.error('No se pudo cerrar la sesión:', error.message)
+    }
+
+    setAdminProfile(null)
+    setAdminStatus('anonymous')
+    setAdminError('')
+    setAdminLoginStatus('idle')
+    setAdminLoginError('')
+    setAdminFormStatus('idle')
+    setAdminFormError('')
+    setAdminPasswordStatus('idle')
+    setAdminPasswordError('')
+    setAdminView('solicitudes')
+    setAdminSolicitudFilter('todas')
+    resetAdminData()
+  }
+
+  async function handleAdminPasswordSubmit(event) {
+    event.preventDefault()
+    if (adminPasswordStatus === 'submitting') return
+
+    const form = event.currentTarget
+    const values = new FormData(form)
+    const password = String(values.get('password') ?? '')
+    const confirm = String(values.get('confirm') ?? '')
+
+    if (password.length < 8) {
+      setAdminPasswordStatus('error')
+      setAdminPasswordError('La contraseña debe tener al menos 8 caracteres.')
+      return
+    }
+
+    if (password !== confirm) {
+      setAdminPasswordStatus('error')
+      setAdminPasswordError('Las contraseñas no coinciden.')
+      return
+    }
+
+    setAdminPasswordStatus('submitting')
+    setAdminPasswordError('')
+
+    const { error } = await supabase.auth.updateUser({ password })
+
+    if (error) {
+      console.error('No se pudo actualizar la contraseña:', error.message)
+      setAdminPasswordStatus('error')
+      setAdminPasswordError(
+        'No pudimos actualizar la contraseña. Inténtalo de nuevo.',
+      )
+      return
+    }
+
+    form.reset()
+    setAdminPasswordStatus('success')
+  }
+
+  async function handleAdminCreateDog(event) {
+    event.preventDefault()
+    if (adminFormStatus === 'submitting') return
+
+    const form = event.currentTarget
+    const values = new FormData(form)
+    const nombre = String(values.get('nombre') ?? '').trim()
+    const albergueId = String(values.get('albergue_id') ?? '')
+    const albergue = adminAlbergues.find(
+      (item) => item.id === albergueId,
+    )
+
+    if (!nombre) {
+      setAdminFormStatus('error')
+      setAdminFormError('Escribe el nombre del perrito.')
+      return
+    }
+
+    if (!albergue || albergue.estado_registro !== 'aprobado') {
+      setAdminFormStatus('error')
+      setAdminFormError(
+        'Selecciona un albergue aprobado para publicar al perrito.',
+      )
+      return
+    }
+
+    const image = values.get('imagen')
+    const timestamp = Date.now().toString(36)
+    const baseSlug = slugify(nombre) || 'perro'
+    let imagenUrl = null
+
+    setAdminFormStatus('submitting')
+    setAdminFormError('')
+    setAdminNotice('')
+
+    try {
+      if (image instanceof File && image.size > 0) {
+        if (!image.type.startsWith('image/')) {
+          throw new Error('Archivo de imagen no válido.')
+        }
+
+        if (image.size > 5 * 1024 * 1024) {
+          throw new Error('La imagen no debe pesar más de 5 MB.')
+        }
+
+        const extension =
+          image.name
+            .split('.')
+            .pop()
+            ?.toLowerCase()
+            .replace(/[^a-z0-9]/g, '') || 'jpg'
+        const path = `${baseSlug}-${timestamp}.${extension}`
+
+        const { error: uploadError } = await supabase.storage
+          .from('perros')
+          .upload(path, image, {
+            contentType: image.type,
+            upsert: false,
+          })
+
+        if (uploadError) throw uploadError
+
+        const { data: publicUrlData } = supabase.storage
+          .from('perros')
+          .getPublicUrl(path)
+        imagenUrl = publicUrlData.publicUrl
+      }
+
+      const rasgos = String(values.get('rasgos') ?? '')
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean)
+
+      const payload = {
+        slug: `${baseSlug}-${timestamp}`,
+        nombre,
+        edad: String(values.get('edad') ?? '').trim() || 'No especificada',
+        tamano: String(values.get('tamano') ?? 'mediano'),
+        descripcion:
+          String(values.get('descripcion') ?? '').trim() ||
+          'Perrito en busca de un hogar responsable.',
+        rasgos,
+        imagen_url: imagenUrl,
+        estado: 'disponible',
+        albergue_id: albergueId,
+      }
+
+      const { error } = await supabase.from('perros').insert(payload)
+
+      if (error) throw error
+
+      form.reset()
+      setAdminFormStatus('success')
+      setAdminNotice(`${nombre} ya está disponible para adopción.`)
+      await Promise.all([loadAdminData(), loadDogs()])
+    } catch (error) {
+      console.error('No se pudo crear el perrito:', error)
+      setAdminFormStatus('error')
+      setAdminFormError(
+        error?.message ||
+          'No pudimos publicar al perrito. Revisa los datos e inténtalo de nuevo.',
+      )
+    }
+  }
+
+  async function handleAdminSolicitudStatus(id, estado) {
+    if (!id || adminActionId) return
+
+    setAdminActionId(id)
+    setAdminDataError('')
+    setAdminNotice('')
+
+    const { data, error } = await supabase
+      .from('solicitudes_adopcion')
+      .update({ estado })
+      .eq('id', id)
+      .select('id')
+      .maybeSingle()
+
+    if (error || !data) {
+      console.error(
+        'No se pudo actualizar la solicitud:',
+        error?.message ?? 'sin filas actualizadas',
+      )
+      setAdminDataError(
+        error?.message?.includes('perro')
+          ? error.message
+          : 'No pudimos actualizar la solicitud. Inténtalo de nuevo.',
+      )
+      setAdminActionId(null)
+      return
+    }
+
+    setAdminNotice(
+      `Solicitud actualizada a ${adoptionStatusLabels[estado] ?? estado}.`,
+    )
+    await Promise.all([loadAdminData(), loadDogs()])
+    setAdminActionId(null)
+  }
+
+  async function handleAdminAssignDog(id, perroId) {
+    if (!id || !perroId || adminActionId) return
+
+    const perro = adminDogs.find((item) => item.id === perroId)
+
+    if (!perro || perro.estado !== 'disponible') {
+      setAdminDataError('El perrito seleccionado ya no está disponible.')
+      return
+    }
+
+    setAdminActionId(id)
+    setAdminDataError('')
+    setAdminNotice('')
+
+    const { error } = await supabase.rpc('admin_asignar_perro', {
+      p_solicitud_id: id,
+      p_perro_id: perroId,
+    })
+
+    if (error) {
+      console.error('No se pudo asignar el perrito:', error.message)
+      setAdminDataError(
+        error.message.includes('perro')
+          ? error.message
+          : 'No pudimos asignar el perrito. Inténtalo de nuevo.',
+      )
+      setAdminActionId(null)
+      return
+    }
+
+    setAdminNotice(`${perro.nombre} quedó asignado a la solicitud.`)
+    await Promise.all([loadAdminData(), loadDogs()])
+    setAdminActionId(null)
+  }
+
+  async function handleAdminDogStatus(id, estado) {
+    if (!id || adminActionId) return
+
+    setAdminActionId(id)
+    setAdminDataError('')
+    setAdminNotice('')
+
+    const { data, error } = await supabase
+      .from('perros')
+      .update({ estado })
+      .eq('id', id)
+      .select('id')
+      .maybeSingle()
+
+    if (error || !data) {
+      console.error(
+        'No se pudo actualizar al perrito:',
+        error?.message ?? 'sin filas actualizadas',
+      )
+      setAdminDataError(
+        'No pudimos actualizar el estado del perrito. Inténtalo de nuevo.',
+      )
+      setAdminActionId(null)
+      return
+    }
+
+    setAdminNotice(`El estado del perrito cambió a ${estado}.`)
+    await Promise.all([loadAdminData(), loadDogs()])
+    setAdminActionId(null)
+  }
+
+  async function handleAdminRescatistaStatus(id, estado) {
+    if (!id || adminActionId) return
+
+    setAdminActionId(id)
+    setAdminDataError('')
+    setAdminNotice('')
+
+    const { data, error } = await supabase
+      .from('rescatistas')
+      .update({ estado })
+      .eq('id', id)
+      .select('id')
+      .maybeSingle()
+
+    if (error || !data) {
+      console.error(
+        'No se pudo actualizar al rescatista:',
+        error?.message ?? 'sin filas actualizadas',
+      )
+      setAdminDataError(
+        'No pudimos actualizar al rescatista. Inténtalo de nuevo.',
+      )
+      setAdminActionId(null)
+      return
+    }
+
+    setAdminNotice(`Rescatista actualizado a ${estado}.`)
+    await loadAdminData()
+    setAdminActionId(null)
+  }
+
+  async function handleAdminShelterStatus(id, estado) {
+    if (!id || adminActionId) return
+
+    setAdminActionId(id)
+    setAdminDataError('')
+    setAdminNotice('')
+
+    const { data, error } = await supabase
+      .from('albergues')
+      .update({ estado_registro: estado })
+      .eq('id', id)
+      .select('id')
+      .maybeSingle()
+
+    if (error || !data) {
+      console.error(
+        'No se pudo actualizar el albergue:',
+        error?.message ?? 'sin filas actualizadas',
+      )
+      setAdminDataError(
+        'No pudimos actualizar el albergue. Inténtalo de nuevo.',
+      )
+      setAdminActionId(null)
+      return
+    }
+
+    setAdminNotice(`Albergue actualizado a ${estado}.`)
+    await Promise.all([loadAdminData(), loadShelters()])
+    setAdminActionId(null)
+  }
+
   async function handleLookupSubmit(event) {
     event.preventDefault()
     if (lookupStatus === 'loading') return
@@ -914,6 +1557,25 @@ export function useAppActions() {
     lookupStatus,
     lookupResult,
     lookupError,
+    adminStatus,
+    adminProfile,
+    adminError,
+    adminView,
+    adminSolicitudes,
+    adminDogs,
+    adminRescatistas,
+    adminAlbergues,
+    adminDataStatus,
+    adminDataError,
+    adminActionId,
+    adminNotice,
+    adminLoginStatus,
+    adminLoginError,
+    adminFormStatus,
+    adminFormError,
+    adminPasswordStatus,
+    adminPasswordError,
+    adminSolicitudFilter,
     tipsQuery,
     tipFilter,
     expandedTip,
@@ -961,6 +1623,18 @@ export function useAppActions() {
     handleShelterSubmit,
     handleAdoptionSubmit,
     handleLookupSubmit,
+    handleAdminLogin,
+    handleAdminLogout,
+    handleAdminPasswordSubmit,
+    handleAdminCreateDog,
+    handleAdminSolicitudStatus,
+    handleAdminAssignDog,
+    handleAdminDogStatus,
+    handleAdminRescatistaStatus,
+    handleAdminShelterStatus,
+    selectAdminView,
+    onAdminSolicitudFilterChange,
+    reloadAdminData: loadAdminData,
     reloadShelters: loadShelters,
     reloadDogs: loadDogs,
   }

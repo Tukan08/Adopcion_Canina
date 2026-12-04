@@ -2368,6 +2368,859 @@
   box-shadow: 0 0 0 2px rgba(156, 63, 0, 0.16);
 }
 
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.headerAdmin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.headerAdmin .icon {
+  font-size: 18px;
+}
+
+.headerAdminActive {
+  background: var(--surface-variant);
+  color: var(--primary);
+}
+
+.adminPage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.adminAuthCard {
+  width: min(100%, 540px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 24px;
+  background: var(--surface-container-lowest);
+  box-shadow: var(--shadow-lift);
+  text-align: center;
+}
+
+.adminAuthIcon {
+  width: 64px;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font-size: 32px;
+}
+
+.adminAuthCard h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+}
+
+.adminAuthCard p {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.adminLoginForm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 6px;
+  text-align: left;
+}
+
+.adminLoginButton {
+  width: 100%;
+  justify-content: center;
+}
+
+.adminAuthHint {
+  font-size: 12px !important;
+  line-height: 18px !important;
+  color: var(--outline) !important;
+}
+
+.adminAuthActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.adminInlineError,
+.adminInlineSuccess,
+.adminNotice {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+}
+
+.adminInlineError {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+.adminNotice,
+.adminInlineSuccess {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.adminInlineError .icon,
+.adminInlineSuccess .icon,
+.adminNotice .icon {
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.adminNotice {
+  align-items: center;
+}
+
+.adminHero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(253, 190, 79, 0.38), transparent 48%),
+    var(--surface-container-lowest);
+  box-shadow: var(--shadow-soft);
+}
+
+.adminHero > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adminHeroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.adminRoleBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-container);
+  color: var(--primary);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.adminStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.adminStatCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 18px;
+  background: var(--surface-container-lowest);
+  box-shadow: var(--shadow-soft);
+}
+
+.adminStatCard > .icon {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--surface-container);
+  color: var(--primary);
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.adminStatCard div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.adminStatCard strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.adminStatCard span {
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.adminTabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 999px;
+  background: var(--surface-container-low);
+  overflow-x: auto;
+}
+
+.adminTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 16px;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+.adminTab:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+.adminTabActive,
+.adminTabActive:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.adminTab .icon {
+  font-size: 18px;
+}
+
+.adminTabCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.adminTabActive .adminTabCount {
+  background: var(--on-primary);
+  color: var(--primary);
+}
+
+.adminLoading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 180px;
+  padding: 24px;
+  border: 1px dashed var(--outline-variant);
+  border-radius: 18px;
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 21px;
+  text-align: center;
+}
+
+.adminLoading p {
+  margin: 0;
+}
+
+.adminLoading > .icon {
+  font-size: 30px;
+  color: var(--primary);
+}
+
+.adminUpdating {
+  margin: 0;
+  color: var(--primary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+.adminSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adminSectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.adminSectionHeader h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+}
+
+.adminSectionHeader p {
+  margin: 4px 0 0;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.adminFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 190px;
+  color: var(--tertiary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.adminCards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.adminCardsCompact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.adminCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 18px;
+  background: var(--surface-container-lowest);
+  box-shadow: var(--shadow-soft);
+}
+
+.adminCardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.adminCardBadges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.adminFolio {
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--surface-container);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.03em;
+}
+
+.adminStatus {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  font-size: 11px;
+  line-height: 17px;
+  font-weight: 600;
+}
+
+.adminStatus[data-status='aprobada'] {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.adminStatus[data-status='completada'] {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.adminStatus[data-status='rechazada'],
+.adminStatus[data-status='cancelada'] {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+.adminStatus[data-status='revisando'] {
+  background: var(--surface-variant);
+  color: var(--on-surface-variant);
+}
+
+.adminDate {
+  color: var(--outline);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.adminApplicant {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.adminApplicant h3,
+.adminCard h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.adminApplicant p,
+.adminMeta p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 5px 0 0;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.adminApplicant .icon,
+.adminMeta .icon {
+  font-size: 16px;
+  color: var(--tertiary);
+}
+
+.adminMeta p {
+  display: block;
+}
+
+.adminMeta strong {
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+.adminDetails {
+  padding-top: 12px;
+  border-top: 1px solid var(--outline-variant);
+}
+
+.adminDetails summary {
+  color: var(--primary);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.adminDetailsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.adminDetailsGrid div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-container-low);
+}
+
+.adminDetailsGrid dt {
+  margin-bottom: 3px;
+  color: var(--on-surface-variant);
+  font-size: 10px;
+  line-height: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.adminDetailsGrid dd {
+  margin: 0;
+  color: var(--on-surface);
+  font-size: 13px;
+  line-height: 19px;
+  overflow-wrap: anywhere;
+}
+
+.adminUuid {
+  font-family: var(--font-mono);
+  font-size: 10px !important;
+}
+
+.adminNotes {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--secondary-container);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.adminAssign,
+.adminStatusSelect,
+.adminDogStatus {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--tertiary);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.adminAssign {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-container-low);
+}
+
+.adminAssignHint {
+  margin: 2px 0 0;
+  color: var(--on-surface-variant);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.adminAssign select,
+.adminStatusSelect select,
+.adminDogStatus select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 19px;
+  outline: none;
+}
+
+.adminAssign select:focus,
+.adminStatusSelect select:focus,
+.adminDogStatus select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(156, 63, 0, 0.16);
+}
+
+.adminCardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--outline-variant);
+}
+
+.adminActionApprove,
+.adminActionDanger,
+.adminActionSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+
+.adminActionApprove {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.adminActionApprove:hover {
+  background: #c8e6c9;
+}
+
+.adminActionDanger {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+.adminActionDanger:hover {
+  background: #ffc8c2;
+}
+
+.adminActionSecondary {
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+}
+
+.adminActionSecondary:hover {
+  background: var(--surface-variant);
+}
+
+.adminActionApprove:disabled,
+.adminActionDanger:disabled,
+.adminActionSecondary:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.adminActionApprove .icon {
+  font-size: 16px;
+}
+
+.adminDoneNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #1b5e20;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.adminDoneNote .icon {
+  font-size: 17px;
+}
+
+.adminDogsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.adminPanelCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 20px;
+  background: var(--surface-container-lowest);
+  box-shadow: var(--shadow-soft);
+}
+
+.adminPanelCard h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.adminPanelHint {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 19px;
+}
+
+.adminForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adminFormGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.adminForm .field {
+  gap: 5px;
+}
+
+.fieldHint {
+  color: var(--outline);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.adminDogList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 580px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.adminDogRow {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(120px, 0.55fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 14px;
+  background: var(--surface-container-low);
+}
+
+.adminDogImage {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.adminDogInfo {
+  min-width: 0;
+}
+
+.adminDogInfo h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.adminDogInfo p {
+  margin: 3px 0 0;
+  color: var(--on-surface-variant);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.adminTraits {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adminContactRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.adminContactRow a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--tertiary);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.adminContactRow .icon {
+  font-size: 16px;
+}
+
+.adminAccountGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.adminAccountList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.adminAccountList div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-container-low);
+}
+
+.adminAccountList dt {
+  color: var(--on-surface-variant);
+  font-size: 12px;
+}
+
+.adminAccountList dd {
+  margin: 0;
+  text-align: right;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.lookupStatusBadge[data-status='completada'] {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.lookupStatusBadge[data-status='cancelada'] {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .main > * {
   animation: fadeUp 280ms ease-out both;
 }
@@ -2465,8 +3318,12 @@
     padding-bottom: 4px;
   }
 
-  .headerCta {
+  .headerActions {
     margin-left: auto;
+  }
+
+  .headerCta {
+    margin-left: 0;
   }
 
   .tipsMascot {
@@ -2623,8 +3480,10 @@
     font-size: 20px;
   }
 
-  .headerCta {
-    padding: 8px 16px;
+  .headerCta,
+  .headerAdmin {
+    padding: 8px 12px;
+    font-size: 13px;
   }
 
   .nav {
@@ -2668,12 +3527,128 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .adminStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adminDogsLayout,
+  .adminAccountGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .adminHero {
+    flex-direction: column;
+  }
+
+  .adminHeroActions {
+    align-items: center;
+  }
+
+  .adminTabs {
+    width: 100%;
+    border-radius: 18px;
+  }
+
+  .adminCardsCompact {
+    grid-template-columns: 1fr;
+  }
+
+  .adminDogList {
+    max-height: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .adminStats {
+    grid-template-columns: 1fr;
+  }
+
+  .adminFormGrid,
+  .adminApplicant {
+    grid-template-columns: 1fr;
+  }
+
+  .adminDetailsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adminDogRow {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .adminDogImage {
+    width: 56px;
+    height: 56px;
+  }
+
+  .adminDogStatus {
+    grid-column: 1 / -1;
+  }
+
+  .adminHero,
+  .adminPanelCard {
+    padding: 20px;
+  }
+
+  .adminCard {
+    padding: 16px;
+  }
+
+  .adminSectionHeader h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .adminTabs {
+    flex-wrap: wrap;
+    border-radius: 16px;
+    overflow-x: visible;
+  }
+
+  .adminTab {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .adminAuthCard {
+    padding: 20px;
+  }
+
+  .adminDetailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .adminTab {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .adminFilter {
+    width: 100%;
+  }
+
+  .adminCardActions > button,
+  .adminAuthActions > * {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .main > *,
   .successBanner,
   .errorBanner,
   .lookupResult,
   .tipExtra {
+    animation: none;
+  }
+
+  .spin {
     animation: none;
   }
 

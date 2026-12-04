@@ -13,6 +13,7 @@ export type PageId =
   | 'shelters'
   | 'join'
   | 'seguimiento'
+  | 'admin'
 export type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 export type RequestStatus = 'idle' | 'submitting' | 'success' | 'error'
 export type LookupStatus = 'idle' | 'loading' | 'success' | 'empty' | 'error'
@@ -90,6 +91,101 @@ export interface Coordinates {
   lng: number
 }
 
+export type AdminAuthStatus =
+  | 'checking'
+  | 'anonymous'
+  | 'unauthorized'
+  | 'ready'
+  | 'error'
+export type AdminDataStatus = 'idle' | 'loading' | 'ready' | 'error'
+export type AdminView =
+  | 'solicitudes'
+  | 'perros'
+  | 'rescatistas'
+  | 'albergues'
+  | 'cuenta'
+export type AdoptionStatus =
+  | 'pendiente'
+  | 'revisando'
+  | 'aprobada'
+  | 'rechazada'
+  | 'cancelada'
+  | 'completada'
+export type AdminEntityStatus = 'pendiente' | 'aprobado' | 'rechazado'
+
+export interface AdminProfile {
+  id: string
+  nombre: string
+  correo: string
+  rol: 'admin' | 'superadmin'
+  activo: boolean
+}
+
+export interface AdminSolicitud {
+  id: string
+  folio: string
+  nombre: string
+  apellido: string
+  correo: string
+  telefono: string
+  ocupacion: string
+  estado_civil: string
+  salario_estimado: string
+  espacio: string
+  hijos: string
+  notas: string | null
+  estado: AdoptionStatus
+  perro_id: string | null
+  created_at: string
+  updated_at: string
+  perro_nombre: string | null
+  perro_estado: Dog['status'] | null
+  albergue_nombre: string | null
+}
+
+export interface AdminDog {
+  id: string
+  slug: string
+  nombre: string
+  edad: string
+  tamano: string
+  descripcion: string
+  rasgos: string[]
+  imagen_url: string | null
+  estado: Dog['status']
+  albergue_id: string | null
+  albergue_nombre: string | null
+}
+
+export interface AdminRescatista {
+  id: string
+  nombre: string
+  apellido: string
+  correo: string
+  telefono: string
+  albergue_id: string
+  mensaje: string | null
+  estado: AdminEntityStatus
+  created_at: string
+  updated_at: string
+  albergue_nombre: string | null
+  albergue_municipio: string | null
+}
+
+export interface AdminShelter {
+  id: string
+  slug: string
+  nombre: string
+  municipio: string
+  estado: string
+  ciudad: string
+  telefono: string | null
+  correo: string | null
+  estado_registro: AdminEntityStatus
+  created_at: string
+  updated_at: string
+}
+
 export interface AppActions {
   page: PageId
   introPlaying: boolean
@@ -103,6 +199,25 @@ export interface AppActions {
   lookupStatus: LookupStatus
   lookupResult: AdoptionLookupResult | null
   lookupError: string
+  adminStatus: AdminAuthStatus
+  adminProfile: AdminProfile | null
+  adminError: string
+  adminView: AdminView
+  adminSolicitudes: AdminSolicitud[]
+  adminDogs: AdminDog[]
+  adminRescatistas: AdminRescatista[]
+  adminAlbergues: AdminShelter[]
+  adminDataStatus: AdminDataStatus
+  adminDataError: string
+  adminActionId: string | null
+  adminNotice: string
+  adminLoginStatus: FormStatus
+  adminLoginError: string
+  adminFormStatus: FormStatus
+  adminFormError: string
+  adminPasswordStatus: FormStatus
+  adminPasswordError: string
+  adminSolicitudFilter: AdoptionStatus | 'todas'
   tipsQuery: string
   tipFilter: TipFilter
   expandedTip: string | null
@@ -150,6 +265,26 @@ export interface AppActions {
   handleShelterSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>
   handleAdoptionSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>
   handleLookupSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>
+  handleAdminLogin: (event: FormEvent<HTMLFormElement>) => Promise<void>
+  handleAdminLogout: () => Promise<void>
+  handleAdminPasswordSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>
+  handleAdminCreateDog: (event: FormEvent<HTMLFormElement>) => Promise<void>
+  handleAdminSolicitudStatus: (id: string, estado: AdoptionStatus) => Promise<void>
+  handleAdminAssignDog: (id: string, perroId: string) => Promise<void>
+  handleAdminDogStatus: (id: string, estado: Dog['status']) => Promise<void>
+  handleAdminRescatistaStatus: (
+    id: string,
+    estado: AdminEntityStatus,
+  ) => Promise<void>
+  handleAdminShelterStatus: (
+    id: string,
+    estado: AdminEntityStatus,
+  ) => Promise<void>
+  selectAdminView: (view: AdminView) => void
+  onAdminSolicitudFilterChange: (
+    event: ChangeEvent<HTMLSelectElement>,
+  ) => void
+  reloadAdminData: () => Promise<void>
   reloadShelters: () => Promise<void>
   reloadDogs: () => Promise<void>
 }

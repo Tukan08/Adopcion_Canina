@@ -8,6 +8,7 @@ import {
 import styles from './styles.module.css'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import AdminPage from './components/AdminPage'
 import SearchBar from './components/SearchBar'
 import DogCard from './components/DogCard'
 import TipCard, { type Tip } from './components/TipCard'
@@ -30,6 +31,8 @@ const adoptionStatusLabels: Record<string, string> = {
   revisando: 'En revisión',
   aprobada: 'Aprobada',
   rechazada: 'No aprobada',
+  cancelada: 'Cancelada',
+  completada: 'Completada',
 }
 
 function formatAdoptionDate(value: string) {
@@ -40,6 +43,26 @@ function formatAdoptionDate(value: string) {
 
 function getDogImage(dog: Dog) {
   return dog.imageUrl || dogImageFallbacks[dog.slug] || canelaImage
+}
+
+function getLookupNote(status: string) {
+  if (status === 'aprobada') {
+    return '¡Buenas noticias! El albergue aprobó tu solicitud. Contacta al albergue para coordinar la entrevista y la entrega presencial.'
+  }
+
+  if (status === 'completada') {
+    return '¡Felicidades! La adopción se completó. Gracias por darle un hogar a este perrito.'
+  }
+
+  if (status === 'rechazada') {
+    return 'El albergue no pudo aprobar esta solicitud. Puedes consultar otros perritos disponibles o comunicarte con el albergue para más información.'
+  }
+
+  if (status === 'cancelada') {
+    return 'Esta solicitud fue cancelada. Si fue un error, comunícate con el albergue para recibir orientación.'
+  }
+
+  return 'El albergue está revisando tu solicitud. Te contactará usando el correo o teléfono que registraste.'
 }
 
 const tips: Tip[] = [
@@ -99,6 +122,7 @@ const tipCategories: Array<{ id: TipFilter; label: string }> = [
 ]
 
 function App() {
+  const actions = useAppActions()
   const {
     page,
     introPlaying,
@@ -160,7 +184,7 @@ function App() {
     handleLookupSubmit,
     reloadShelters,
     reloadDogs,
-  } = useAppActions()
+  } = actions
 
   const visibleDogs = filterBySearch(dogs, dogQuery, [
     'name',
@@ -936,11 +960,7 @@ function App() {
                   </dl>
 
                   <p className={styles.lookupNote}>
-                    {lookupResult.estado === 'aprobada'
-                      ? '¡Buenas noticias! El albergue aprobó tu solicitud. Contacta al albergue para coordinar la entrevista y la entrega presencial.'
-                      : lookupResult.estado === 'rechazada'
-                        ? 'El albergue no pudo aprobar esta solicitud. Puedes consultar otros perritos disponibles o comunicarte con el albergue para más información.'
-                        : 'El albergue está revisando tu solicitud. Te contactará usando el correo o teléfono que registraste.'}
+                    {getLookupNote(lookupResult.estado)}
                   </p>
 
                   <button
@@ -956,6 +976,8 @@ function App() {
             </section>
           </>
         )}
+
+        {page === 'admin' && <AdminPage actions={actions} />}
 
         {page === 'join' && (
           <>
