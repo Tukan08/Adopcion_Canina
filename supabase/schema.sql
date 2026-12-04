@@ -499,10 +499,10 @@ select
 from (
   values
     ('Zaid Benitez', 'zaidenriqueb@gmail.com', 'superadmin'),
-    ('Mata Cedeño', null, 'admin'),
+    ('Alexandro Mata', 'mataalexandro75@gmail.com', 'admin'),
     ('Lucia Romero', 'monsejromero@gmail.com', 'admin'),
-    ('Rodrigo Palma', null, 'admin'),
-    ('Oscar Rocha', null, 'admin')
+    ('Rodrigo Palma', 'judahebreo@gmail.com', 'admin'),
+    ('Oscar Rocha', 'oscarrochasanchez2@gmail.com', 'admin')
 ) as candidato(nombre, correo, rol)
 where not exists (
   select 1
