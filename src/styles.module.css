@@ -400,36 +400,26 @@
   box-shadow: var(--shadow-soft);
 }
 
-.heroImage {
+.heroVideo {
   display: block;
   width: 100%;
   height: 100%;
   min-height: 320px;
   object-fit: cover;
+  background: var(--inverse-surface);
 }
 
-.heroOverlay {
+.heroVideoTop {
   position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 24px;
-  background: linear-gradient(
-    180deg,
-    rgba(36, 25, 20, 0.55) 0%,
-    rgba(36, 25, 20, 0.08) 45%,
-    rgba(36, 25, 20, 0.7) 100%
-  );
-  color: var(--on-primary);
-}
-
-.heroTop {
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  pointer-events: none;
 }
 
 .heroBadge {
@@ -450,46 +440,6 @@
   font-size: 13px;
   line-height: 18px;
   font-variant-numeric: tabular-nums;
-}
-
-.heroPlayRow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.playButton {
-  width: 64px;
-  height: 64px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 50%;
-  background: var(--primary);
-  color: var(--on-primary);
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(58, 46, 40, 0.28);
-  transition:
-    background-color 150ms ease-out,
-    transform 150ms ease-out;
-}
-
-.playButton:hover {
-  background: var(--primary-container);
-  transform: scale(1.05);
-}
-
-.playIcon {
-  font-size: 32px;
-}
-
-.heroCaption {
-  margin: 0;
-  color: var(--on-primary);
-  font-size: 14px;
-  line-height: 21px;
-  text-wrap: pretty;
 }
 
 .heroContent {
@@ -3414,7 +3364,7 @@
   }
 
   .heroMedia,
-  .heroImage {
+  .heroVideo {
     min-height: 280px;
   }
 
@@ -3657,7 +3607,6 @@
   }
 
   .dogCard,
-  .playButton,
   .btnPrimary,
   .btnSecondary,
   .adoptButton,

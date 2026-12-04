@@ -188,7 +188,6 @@ export interface AdminShelter {
 
 export interface AppActions {
   page: PageId
-  introPlaying: boolean
   dogQuery: string
   dogs: Dog[]
   dogsStatus: 'loading' | 'ready' | 'error'
@@ -249,7 +248,6 @@ export interface AppActions {
   continueAdoptionStep: (event: MouseEvent<HTMLButtonElement>) => void
   backToAdopterStep: () => void
   selectJoinTab: (tab: JoinTab) => void
-  toggleIntro: () => void
   onDogQueryChange: (event: ChangeEvent<HTMLInputElement>) => void
   onTipsQueryChange: (event: ChangeEvent<HTMLInputElement>) => void
   onShelterQueryChange: (event: ChangeEvent<HTMLInputElement>) => void

@@ -205,7 +205,6 @@ function createPawIcon(variant = 'default') {
 
 export function useAppActions() {
   const [page, setPage] = useState(getPageFromHash)
-  const [introPlaying, setIntroPlaying] = useState(false)
   const [dogQuery, setDogQuery] = useState('')
   const [dogs, setDogs] = useState([])
   const [dogsStatus, setDogsStatus] = useState('loading')
@@ -823,10 +822,6 @@ export function useAppActions() {
     setShelterStatus('idle')
     setShelterError('')
     setGeocodeStatus('idle')
-  }
-
-  function toggleIntro() {
-    setIntroPlaying((playing) => !playing)
   }
 
   function onDogQueryChange(event) {
@@ -1546,7 +1541,6 @@ export function useAppActions() {
 
   return {
     page,
-    introPlaying,
     dogQuery,
     dogs,
     dogsStatus,
@@ -1607,7 +1601,6 @@ export function useAppActions() {
     continueAdoptionStep,
     backToAdopterStep,
     selectJoinTab,
-    toggleIntro,
     onDogQueryChange,
     onTipsQueryChange,
     onShelterQueryChange,

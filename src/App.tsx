@@ -13,7 +13,8 @@ import SearchBar from './components/SearchBar'
 import DogCard from './components/DogCard'
 import TipCard, { type Tip } from './components/TipCard'
 import Icon from './components/Icon'
-import heroImage from './assets/hero-huellas.jpg'
+import adopcionVideo from './assets/adopcion-video.mp4'
+import adopcionVideoPoster from './assets/adopcion-video-poster.jpg'
 import canelaImage from './assets/perro-canela.jpg'
 import tobyImage from './assets/perro-toby.jpg'
 import solImage from './assets/perro-sol.jpg'
@@ -125,7 +126,6 @@ function App() {
   const actions = useAppActions()
   const {
     page,
-    introPlaying,
     dogQuery,
     dogs,
     dogsStatus,
@@ -166,7 +166,6 @@ function App() {
     continueAdoptionStep,
     backToAdopterStep,
     selectJoinTab,
-    toggleIntro,
     onDogQueryChange,
     onTipsQueryChange,
     onShelterQueryChange,
@@ -234,41 +233,21 @@ function App() {
           <>
             <section className={styles.hero} aria-labelledby="hero-title">
               <div className={styles.heroMedia}>
-                <img
-                  className={styles.heroImage}
-                  src={heroImage}
-                  alt="Perro rescatado disfrutando del campo"
+                <video
+                  className={styles.heroVideo}
+                  src={adopcionVideo}
+                  poster={adopcionVideoPoster}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  preload="auto"
+                  aria-label="Video de apoyo a la adopción: voluntarios y rescatistas acompañan a un perrito rescatado."
                 />
-                <div className={styles.heroOverlay}>
-                  <div className={styles.heroTop}>
-                    <span className={styles.heroBadge}>Video Introducción</span>
-                    <span className={styles.heroDuration}>02:15</span>
-                  </div>
-
-                  <div className={styles.heroPlayRow}>
-                    <button
-                      type="button"
-                      className={styles.playButton}
-                      onClick={toggleIntro}
-                      aria-label={
-                        introPlaying
-                          ? 'Pausar video de introducción'
-                          : 'Reproducir video de introducción'
-                      }
-                    >
-                      <Icon
-                        name={introPlaying ? 'pause' : 'play_arrow'}
-                        filled
-                        className={styles.playIcon}
-                      />
-                    </button>
-                  </div>
-
-                  <p className={styles.heroCaption}>
-                    {introPlaying
-                      ? 'Reproduciendo historia de rescate y adopción responsable...'
-                      : 'Conoce cómo transformamos la vida de cientos de perritos rescatados.'}
-                  </p>
+                <div className={styles.heroVideoTop}>
+                  <span className={styles.heroBadge}>Apoyo a la adopción</span>
+                  <span className={styles.heroDuration}>00:12</span>
                 </div>
               </div>
 
