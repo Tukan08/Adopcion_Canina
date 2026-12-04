@@ -32,7 +32,7 @@ const adoptionStatusLabels = {
 }
 
 const sizeLabels = {
-  pequeno: 'Pequeño',
+  pequeno: 'Chico',
   mediano: 'Mediano',
   grande: 'Grande',
 }
@@ -44,6 +44,13 @@ const defaultShelterFilters = {
   cost: 'todos',
   distance: 'todas',
 }
+
+export const dogSizeFilters = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'pequeno', label: 'Chico' },
+  { id: 'mediano', label: 'Mediano' },
+  { id: 'grande', label: 'Grande' },
+]
 
 const mapAttribution =
   '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors'
@@ -206,6 +213,7 @@ function createPawIcon(variant = 'default') {
 export function useAppActions() {
   const [page, setPage] = useState(getPageFromHash)
   const [dogQuery, setDogQuery] = useState('')
+  const [dogSizeFilter, setDogSizeFilter] = useState('todos')
   const [dogs, setDogs] = useState([])
   const [dogsStatus, setDogsStatus] = useState('loading')
   const [dogsError, setDogsError] = useState('')
@@ -216,7 +224,7 @@ export function useAppActions() {
   const [lookupResult, setLookupResult] = useState(null)
   const [lookupError, setLookupError] = useState('')
   const [tipsQuery, setTipsQuery] = useState('')
-  const [tipFilter, setTipFilter] = useState('todos')
+  const [tipFilter, setTipFilter] = useState('chico')
   const [expandedTip, setExpandedTip] = useState(null)
   const [shelterQuery, setShelterQuery] = useState('')
   const [shelterFilters, setShelterFilters] = useState(defaultShelterFilters)
@@ -786,6 +794,7 @@ export function useAppActions() {
 
   function openAdoptionForDog(id) {
     navigate('adopt')
+    setDogSizeFilter('todos')
     setSelectedDogId(id)
     setAdoptionStep(1)
   }
@@ -828,6 +837,11 @@ export function useAppActions() {
     setDogQuery(event.target.value)
   }
 
+  function selectDogSizeFilter(filter) {
+    setDogSizeFilter(filter)
+    setSelectedDogId(null)
+  }
+
   function onTipsQueryChange(event) {
     setTipsQuery(event.target.value)
   }
@@ -838,6 +852,7 @@ export function useAppActions() {
 
   function selectTipFilter(filter) {
     setTipFilter(filter)
+    setExpandedTip(null)
   }
 
   function toggleTip(id) {
@@ -1542,6 +1557,7 @@ export function useAppActions() {
   return {
     page,
     dogQuery,
+    dogSizeFilter,
     dogs,
     dogsStatus,
     dogsError,
@@ -1602,6 +1618,7 @@ export function useAppActions() {
     backToAdopterStep,
     selectJoinTab,
     onDogQueryChange,
+    selectDogSizeFilter,
     onTipsQueryChange,
     onShelterQueryChange,
     selectTipFilter,
@@ -1644,6 +1661,15 @@ export function filterBySearch(items, query, fields) {
         .includes(normalized),
     ),
   )
+}
+
+export function filterDogs(dogs, query, sizeFilter) {
+  return filterBySearch(dogs, query, [
+    'name',
+    'size',
+    'description',
+    'shelterName',
+  ]).filter((dog) => sizeFilter === 'todos' || dog.sizeKey === sizeFilter)
 }
 
 export function filterTips(tips, query, filter) {

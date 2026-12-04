@@ -1,6 +1,7 @@
-import type { Dog, TipFilter } from './action.module'
+import type { Dog } from './action.module'
 import {
-  filterBySearch,
+  dogSizeFilters,
+  filterDogs,
   filterShelters,
   filterTips,
   useAppActions,
@@ -11,8 +12,9 @@ import Footer from './components/Footer'
 import AdminPage from './components/AdminPage'
 import SearchBar from './components/SearchBar'
 import DogCard from './components/DogCard'
-import TipCard, { type Tip } from './components/TipCard'
+import TipCard from './components/TipCard'
 import Icon from './components/Icon'
+import { careTipCategories, careTipGroups, careTips } from './data/careTips'
 import adopcionVideo from './assets/adopcion-video.mp4'
 import adopcionVideoPoster from './assets/adopcion-video-poster.jpg'
 import canelaImage from './assets/perro-canela.jpg'
@@ -66,67 +68,12 @@ function getLookupNote(status: string) {
   return 'El albergue está revisando tu solicitud. Te contactará usando el correo o teléfono que registraste.'
 }
 
-const tips: Tip[] = [
-  {
-    id: 'nutricion',
-    title: 'Nutrición Equilibrada',
-    categoryLabel: 'Alimentación',
-    description:
-      'Alimentación de calidad, agua fresca y control de porciones según su edad y tamaño.',
-    extra:
-      'Establece horarios fijos, evita la comida de humanos y consulta con tu veterinario la porción ideal para su peso y nivel de actividad.',
-    icon: 'restaurant',
-    categories: ['alimentacion'],
-  },
-  {
-    id: 'salud',
-    title: 'Salud y Vacunas',
-    categoryLabel: 'Salud',
-    description:
-      'Visitas regulares al veterinario, desparasitación y calendario de vacunas al día.',
-    extra:
-      'Lleva una cartilla con las fechas de vacunación y desparasitación. Ante cualquier cambio de conducta o apetito, acude al veterinario.',
-    icon: 'vaccines',
-    categories: ['salud'],
-  },
-  {
-    id: 'entrenamiento',
-    title: 'Entrenamiento Positivo',
-    categoryLabel: 'Educación',
-    description:
-      'Refuerzo con premios y paciencia para enseñar rutinas de paseo y convivencia.',
-    extra:
-      'Trabaja en sesiones cortas de 5 a 10 minutos, siempre con refuerzo positivo y sin castigos. La constancia vale más que la intensidad.',
-    icon: 'school',
-    categories: ['educacion'],
-  },
-  {
-    id: 'hogar',
-    title: 'Hogar Seguro',
-    categoryLabel: 'Seguridad y Bienestar',
-    description:
-      'Placa de identificación, cercas seguras y espacios tranquilos para su descanso diario.',
-    extra:
-      'Retira cables y plantas tóxicas de su alcance. Deja siempre un espacio tranquilo con agua limpia y una cama para descansar.',
-    icon: 'shield',
-    categories: ['seguridad', 'bienestar'],
-  },
-]
-
-const tipCategories: Array<{ id: TipFilter; label: string }> = [
-  { id: 'todos', label: 'Todos' },
-  { id: 'alimentacion', label: 'Alimentación' },
-  { id: 'salud', label: 'Salud' },
-  { id: 'educacion', label: 'Educación' },
-  { id: 'bienestar', label: 'Bienestar' },
-  { id: 'seguridad', label: 'Seguridad' },
-]
-
 function App() {
   const actions = useAppActions()
   const {
     page,
     dogQuery,
+    dogSizeFilter,
     dogs,
     dogsStatus,
     dogsError,
@@ -167,6 +114,7 @@ function App() {
     backToAdopterStep,
     selectJoinTab,
     onDogQueryChange,
+    selectDogSizeFilter,
     onTipsQueryChange,
     onShelterQueryChange,
     selectTipFilter,
@@ -185,13 +133,11 @@ function App() {
     reloadDogs,
   } = actions
 
-  const visibleDogs = filterBySearch(dogs, dogQuery, [
-    'name',
-    'size',
-    'description',
-    'shelterName',
-  ])
-  const visibleTips = filterTips(tips, tipsQuery, tipFilter)
+  const visibleDogs = filterDogs(dogs, dogQuery, dogSizeFilter)
+  const visibleTips = filterTips(careTips, tipsQuery, tipFilter)
+  const activeTipCategory =
+    careTipCategories.find((category) => category.id === tipFilter) ??
+    careTipCategories[0]
   const visibleShelters = filterShelters(
     shelters,
     shelterQuery,
@@ -205,6 +151,7 @@ function App() {
     null
   const selectedDog =
     dogs.find((dog) => dog.id === selectedDogId) ?? null
+  const visibleAdoptionDogs = filterDogs(dogs, '', dogSizeFilter)
   const activeShelterDogs = activeShelter
     ? dogs.filter((dog) => dog.shelterId === activeShelter.id)
     : []
@@ -307,6 +254,29 @@ function App() {
                   ariaLabel="Buscar perritos en adopción"
                   className={styles.dogSearch}
                 />
+              </div>
+
+              <div
+                className={styles.dogSizeFilter}
+                role="group"
+                aria-label="Filtrar perros por tamaño"
+              >
+                <span className={styles.dogSizeFilterLabel}>Tamaño</span>
+                <div className={styles.chips}>
+                  {dogSizeFilters.map((filter) => (
+                    <button
+                      key={filter.id}
+                      type="button"
+                      className={`${styles.chip} ${
+                        dogSizeFilter === filter.id ? styles.chipActive : ''
+                      }`.trim()}
+                      aria-pressed={dogSizeFilter === filter.id}
+                      onClick={() => selectDogSizeFilter(filter.id)}
+                    >
+                      {filter.label}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {dogsStatus === 'loading' && (
@@ -601,6 +571,31 @@ function App() {
                       </button>
                     </div>
 
+                    <div
+                      className={styles.dogSizeFilter}
+                      role="group"
+                      aria-label="Filtrar perros por tamaño"
+                    >
+                      <span className={styles.dogSizeFilterLabel}>Tamaño</span>
+                      <div className={styles.chips}>
+                        {dogSizeFilters.map((filter) => (
+                          <button
+                            key={filter.id}
+                            type="button"
+                            className={`${styles.chip} ${
+                              dogSizeFilter === filter.id
+                                ? styles.chipActive
+                                : ''
+                            }`.trim()}
+                            aria-pressed={dogSizeFilter === filter.id}
+                            onClick={() => selectDogSizeFilter(filter.id)}
+                          >
+                            {filter.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
                     {dogsStatus === 'loading' && (
                       <p className={styles.pickerMessage} role="status">
                         Cargando perritos disponibles...
@@ -627,13 +622,23 @@ function App() {
                       </p>
                     )}
 
-                    {dogsStatus === 'ready' && dogs.length > 0 && (
+                    {dogsStatus === 'ready' &&
+                      dogs.length > 0 &&
+                      visibleAdoptionDogs.length === 0 && (
+                        <p className={styles.pickerMessage}>
+                          No hay perros de este tamaño disponibles. Prueba con
+                          otra opción.
+                        </p>
+                      )}
+
+                    {dogsStatus === 'ready' &&
+                      visibleAdoptionDogs.length > 0 && (
                       <div
                         className={styles.dogPickerGrid}
                         role="radiogroup"
                         aria-label="Perritos disponibles para adopción"
                       >
-                        {dogs.map((dog) => {
+                        {visibleAdoptionDogs.map((dog) => {
                           const isSelected = dog.id === selectedDogId
                           return (
                             <button
@@ -1451,8 +1456,12 @@ function App() {
                 <div className={styles.pageIntro}>
                   <span className={styles.eyebrow}>Tips y Cuidados</span>
                   <h1 className={styles.displayTitle}>
-                    Guía Completa de Cuidados para tu Nuevo Amigo
+                    Guía de Cuidados por Tamaño y Raza
                   </h1>
+                  <p className={styles.pageLead}>
+                    Elige una categoría y descubre 15 consejos prácticos para
+                    el día a día de tu perro.
+                  </p>
                 </div>
                 <div className={styles.tipsMascot} aria-hidden="true">
                   <Icon
@@ -1472,31 +1481,61 @@ function App() {
                 value={tipsQuery}
                 onChange={onTipsQueryChange}
                 onSubmit={preventSubmit}
-                placeholder="Buscar un consejo (ej. alimentación, entrenamiento...)"
+                placeholder="Buscar dentro de la categoría (ej. dental, paseo, calor...)"
                 ariaLabel="Buscar un consejo"
                 className={styles.tipsSearch}
               />
 
-              <div
-                className={styles.chips}
-                role="group"
-                aria-label="Categorías de cuidados"
-              >
-                {tipCategories.map((category) => (
-                  <button
-                    key={category.id}
-                    type="button"
-                    className={`${styles.chip} ${
-                      tipFilter === category.id ? styles.chipActive : ''
-                    }`.trim()}
-                    aria-pressed={tipFilter === category.id}
-                    onClick={() => selectTipFilter(category.id)}
-                  >
-                    {category.label}
-                  </button>
+              <div className={styles.tipFilterGroups}>
+                {careTipGroups.map((group) => (
+                  <div className={styles.tipFilterGroup} key={group.id}>
+                    <span className={styles.tipFilterLabel}>
+                      {group.label}
+                    </span>
+                    <div
+                      className={styles.chips}
+                      role="group"
+                      aria-label={`Filtrar tips ${group.label.toLowerCase()}`}
+                    >
+                      {group.categories.map((category) => (
+                        <button
+                          key={category.id}
+                          type="button"
+                          className={`${styles.chip} ${
+                            tipFilter === category.id
+                              ? styles.chipActive
+                              : ''
+                          }`.trim()}
+                          aria-pressed={tipFilter === category.id}
+                          onClick={() => selectTipFilter(category.id)}
+                        >
+                          {category.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </section>
+
+            <div className={styles.tipsResultHeader}>
+              <div className={styles.pageIntro}>
+                <span className={styles.eyebrow}>
+                  {activeTipCategory.group === 'tamano'
+                    ? 'Cuidados por tamaño'
+                    : 'Cuidados por raza'}
+                </span>
+                <h2 className={styles.headlineSm}>
+                  {activeTipCategory.label}
+                </h2>
+                <p className={styles.pageLead}>
+                  {activeTipCategory.intro}
+                </p>
+              </div>
+              <span className={styles.tipsCount} aria-live="polite">
+                {visibleTips.length} tips
+              </span>
+            </div>
 
             <section className={styles.tipsLayout}>
               <div className={styles.tipsGrid}>

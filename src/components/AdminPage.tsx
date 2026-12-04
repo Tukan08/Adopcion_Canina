@@ -48,7 +48,7 @@ const civilStatusLabels: Record<string, string> = {
 }
 
 const dogSizeLabels: Record<string, string> = {
-  pequeno: 'Pequeño',
+  pequeno: 'Chico',
   mediano: 'Mediano',
   grande: 'Grande',
 }

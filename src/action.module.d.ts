@@ -18,13 +18,25 @@ export type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 export type RequestStatus = 'idle' | 'submitting' | 'success' | 'error'
 export type LookupStatus = 'idle' | 'loading' | 'success' | 'empty' | 'error'
 export type JoinTab = 'rescuer' | 'shelter'
-export type TipFilter =
+export type DogSizeFilter =
   | 'todos'
-  | 'alimentacion'
-  | 'salud'
-  | 'educacion'
-  | 'bienestar'
-  | 'seguridad'
+  | 'pequeno'
+  | 'mediano'
+  | 'grande'
+export type TipFilter =
+  | 'chico'
+  | 'mediano'
+  | 'grande'
+  | 'chihuahua'
+  | 'poodle'
+  | 'labrador'
+  | 'golden'
+  | 'bulldog_frances'
+  | 'bulldog_ingles'
+  | 'pastor_aleman'
+  | 'beagle'
+  | 'shih_tzu'
+  | 'yorkshire'
 
 export interface ShelterFilters {
   state: string
@@ -189,6 +201,7 @@ export interface AdminShelter {
 export interface AppActions {
   page: PageId
   dogQuery: string
+  dogSizeFilter: DogSizeFilter
   dogs: Dog[]
   dogsStatus: 'loading' | 'ready' | 'error'
   dogsError: string
@@ -249,6 +262,7 @@ export interface AppActions {
   backToAdopterStep: () => void
   selectJoinTab: (tab: JoinTab) => void
   onDogQueryChange: (event: ChangeEvent<HTMLInputElement>) => void
+  selectDogSizeFilter: (filter: DogSizeFilter) => void
   onTipsQueryChange: (event: ChangeEvent<HTMLInputElement>) => void
   onShelterQueryChange: (event: ChangeEvent<HTMLInputElement>) => void
   selectTipFilter: (filter: TipFilter) => void
@@ -289,11 +303,22 @@ export interface AppActions {
 
 export function useAppActions(): AppActions
 
+export const dogSizeFilters: Array<{
+  id: DogSizeFilter
+  label: string
+}>
+
 export function filterBySearch<T>(
   items: T[],
   query: string,
   fields: Array<keyof T>,
 ): T[]
+
+export function filterDogs(
+  dogs: Dog[],
+  query: string,
+  sizeFilter: DogSizeFilter,
+): Dog[]
 
 export function filterTips<
   T extends {
